@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import ExpeditionCard from '../components/ExpeditionCard.astro';
+import JournalCard from '../components/JournalCard.astro';
+import Footer from '../components/Footer.astro';
+import mountainIllustration from '../assets/mountain-illustration.svg';
+
+const expeditions = [
+  { name: 'ACATENANGO', location: 'Guatemala • Volcanes', tone: 'acatenango' as const },
+  { name: 'TAJUMULCO', location: 'Guatemala • Alta montaña', tone: 'tajumulco' as const },
+  { name: 'NEVADO DEL TOLIMA', location: 'Colombia • Próximamente', tone: 'tolima' as const },
+];
+
+const journalEntries = [
+  { category: 'ANTES DE LA CUMBRE', title: 'Qué llevo en mi mochila de montaña' },
+  { category: 'CRÓNICAS', title: 'La magia de caminar antes del amanecer' },
+  { category: 'GUÍAS', title: 'Cómo prepararte para tu primer volcán' },
+];
+---
+
+<BaseLayout>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__mountain" src={mountainIllustration.src} alt="" width="1440" height="460" />
+      <div class="hero__inner">
+        <Navbar />
+        <div class="hero__copy container">
+          <p class="eyebrow">HISTORIAS DESDE LAS ALTURAS</p>
+          <h1 class="display-title" id="hero-title">Cada montaña<br />tiene una historia.</h1>
+          <p class="hero__summary">
+            Rutas, fotografías y memorias de un explorador guatemalteco.<br class="hidden sm:block" />
+            Una bitácora para recordar el camino, no solo la cumbre.
+          </p>
+          <a class="cta" href="#expediciones">EXPLORAR AVENTURAS&nbsp; ↗</a>
+        </div>
+        <p class="hero__meta container">GUATEMALA&nbsp; • &nbsp;MONTAÑAS&nbsp; • &nbsp;VIAJES</p>
+      </div>
+    </section>
+
+    <section class="path-section" id="expediciones" aria-labelledby="path-title">
+      <div class="container">
+        <p class="eyebrow">01 / EL CAMINO</p>
+        <h2 class="section-title" id="path-title">Explorar. Sentir. Recordar.</h2>
+        <p class="path-section__intro">
+          Un archivo personal de caminos recorridos, volcanes conquistados y momentos que merecen ser contados.
+        </p>
+
+        <div class="expeditions">
+          <h3 class="expeditions__title">EXPEDICIONES DESTACADAS</h3>
+          <div class="expedition-grid">
+            {expeditions.map((expedition) => <ExpeditionCard {...expedition} />)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journal-section" id="bitacora" aria-labelledby="journal-title">
+      <div class="container">
+        <p class="eyebrow">02 / CUADERNO DE VIAJE</p>
+        <h2 class="section-title journal-section__title" id="journal-title">Notas desde el sendero.</h2>
+        <p class="journal-section__intro">Relatos, aprendizajes y consejos nacidos en el camino.</p>
+        <div class="journal-grid">
+          {journalEntries.map((entry) => <JournalCard {...entry} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="sr-only" aria-label="Galería fotográfica">
+      <h2>Galería</h2>
+      <p>La galería fotográfica se incorporará en una fase posterior.</p>
+    </section>
+
+    <section id="sobre-mi" class="sr-only" aria-label="Sobre mí">
+      <h2>Sobre mí</h2>
+      <p>Presentación profesional del guía de montaña.</p>
+    </section>
+
+    <section id="contacto" class="sr-only" aria-label="Contacto">
+      <h2>Contacto</h2>
+      <p>El canal de contacto se configurará en una fase posterior.</p>
+    </section>
+
+    <Footer />
+  </main>
+</BaseLayout>

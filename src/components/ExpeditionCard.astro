@@ -1,0 +1,20 @@
+---
+interface Props {
+  name: string;
+  location: string;
+  tone: 'acatenango' | 'tajumulco' | 'tolima';
+  href?: string;
+}
+
+const { name, location, tone, href = '#' } = Astro.props;
+---
+
+<article class="expedition-card">
+  <a href={href} aria-label={`Ver expedición ${name}`}>
+    <div class={`expedition-card__visual expedition-card__visual--${tone}`}>
+      <span class="expedition-card__arrow" aria-hidden="true">↗</span>
+    </div>
+    <h3 class="expedition-card__name">{name}</h3>
+    <p class="expedition-card__location">{location}</p>
+  </a>
+</article>
