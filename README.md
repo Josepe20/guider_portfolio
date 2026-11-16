@@ -4,7 +4,7 @@ Portfolio de expediciones, bitácora de viajes y base editorial para la guía de
 
 ## Stack
 
-- Astro 5 con generación estática.
+- Astro 7 con generación estática.
 - TypeScript estricto.
 - Tailwind CSS 4 mediante `@tailwindcss/vite`.
 - Markdown y MDX mediante `@astrojs/mdx`.
