@@ -1,20 +1,32 @@
+---
+interface Props {
+  page?: 'home' | 'about' | 'standalone';
+}
+
+const { page = 'home' } = Astro.props;
+const homePrefix = page === 'home' ? '' : '/';
+---
+
 <header class="site-header container">
-  <a class="brand" href="/" aria-label="Bitácora de Altura, inicio">▲ &nbsp;BITÁCORA DE ALTURA</a>
+  <a class="brand" href="/" aria-label="Bitácora de Altura, inicio">
+    <img class="brand__mark" src="/logo-bitacora-altura-2.svg" alt="" width="28" height="28" />
+    <span>BITÁCORA DE ALTURA</span>
+  </a>
 
   <nav class="desktop-nav" aria-label="Navegación principal">
-    <a href="#expediciones">EXPEDICIONES</a>
-    <a href="#bitacora">BITÁCORA</a>
-    <a href="#galeria">GALERÍA</a>
-    <a href="#sobre-mi">SOBRE MÍ</a>
+    <a href={`${homePrefix}#expediciones`}>EXPEDICIONES</a>
+    <a href={`${homePrefix}#bitacora`}>BITÁCORA</a>
+    <a href="/galeria/">GALERÍA</a>
+    <a href="/acerca-de-mi/" aria-current={page === 'about' ? 'page' : undefined}>ACERCA DE MÍ</a>
   </nav>
 
   <details class="mobile-nav">
     <summary aria-label="Abrir menú">☰</summary>
     <nav class="mobile-nav__links" aria-label="Navegación móvil">
-      <a href="#expediciones">EXPEDICIONES</a>
-      <a href="#bitacora">BITÁCORA</a>
-      <a href="#galeria">GALERÍA</a>
-      <a href="#sobre-mi">SOBRE MÍ</a>
+      <a href={`${homePrefix}#expediciones`}>EXPEDICIONES</a>
+      <a href={`${homePrefix}#bitacora`}>BITÁCORA</a>
+      <a href="/galeria/">GALERÍA</a>
+      <a href="/acerca-de-mi/" aria-current={page === 'about' ? 'page' : undefined}>ACERCA DE MÍ</a>
     </nav>
   </details>
 </header>

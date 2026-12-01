@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import PageState from '../components/PageState.astro';
+---
+
+<BaseLayout title="Página no encontrada — Bitácora de Altura" description="La ruta solicitada no existe.">
+  <main class="state-page state-page--dark">
+    <Navbar page="standalone" />
+    <PageState variant="not-found" />
+    <Footer />
+  </main>
+</BaseLayout>

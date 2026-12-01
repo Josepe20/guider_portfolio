@@ -1,0 +1,66 @@
+---
+type StateVariant = 'not-found' | 'article-pending' | 'empty' | 'error';
+
+interface Props {
+  variant: StateVariant;
+}
+
+const { variant } = Astro.props;
+
+const states = {
+  'not-found': {
+    eyebrow: '404 / SENDERO PERDIDO',
+    title: 'Este sendero no existe.',
+    description: 'La página que buscas no forma parte de esta ruta.',
+    actionLabel: 'VOLVER AL INICIO',
+    actionHref: '/',
+  },
+  'article-pending': {
+    eyebrow: 'PRÓXIMAMENTE / BITÁCORA',
+    title: 'Esta historia sigue en el camino.',
+    description: 'Estoy preparando las fotos y los recuerdos de esta aventura. Pronto podrás leerla aquí.',
+    actionLabel: 'VOLVER A LA BITÁCORA',
+    actionHref: '/#bitacora',
+  },
+  empty: {
+    eyebrow: 'GALERÍA / PRÓXIMAMENTE',
+    title: 'Todavía hay historias por contar.',
+    description: 'La colección se está preparando. Mientras tanto, puedes explorar las historias disponibles.',
+    actionLabel: 'VER CONTENIDO DISPONIBLE',
+    actionHref: '/#bitacora',
+  },
+  error: {
+    eyebrow: 'AVISO / RUTA INTERRUMPIDA',
+    title: 'Algo interrumpió el camino.',
+    description: 'No pudimos cargar este contenido. Puedes intentarlo de nuevo o volver al inicio.',
+    actionLabel: 'REINTENTAR',
+    actionHref: '/',
+  },
+} as const;
+
+const state = states[variant];
+---
+
+<section class:list={['page-state', `page-state--${variant}`]} aria-labelledby={`page-state-${variant}`}>
+  <div class="page-state__inner">
+    <p class="page-state__eyebrow">{state.eyebrow}</p>
+    <h1 id={`page-state-${variant}`}>{state.title}</h1>
+    <p class="page-state__description">{state.description}</p>
+    <div class="page-state__actions">
+      {variant === 'error' ? (
+        <button class="cta" type="button" data-state-retry>{state.actionLabel}</button>
+      ) : (
+        <a class="cta" href={state.actionHref}>{state.actionLabel}</a>
+      )}
+      {variant === 'error' && <a class="page-state__secondary-action" href="/">VOLVER AL INICIO</a>}
+    </div>
+  </div>
+</section>
+
+{variant === 'error' && (
+  <script>
+    document.querySelector<HTMLButtonElement>('[data-state-retry]')?.addEventListener('click', () => {
+      window.location.reload();
+    });
+  </script>
+)}

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import portrait from '../assets/about/jose-chay-portrait.png';
+import warmDisc from '../assets/about/warm-disc.svg';
+---
+
+<BaseLayout
+  title="Acerca de mí — Bitácora de Altura"
+  description="Conoce a José Chay, guía de montaña, rescatista agreste y explorador guatemalteco."
+>
+  <main id="top" class="about-page">
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero__inner container">
+        <Navbar page="about" />
+
+        <div class="about-hero__content">
+          <div class="about-hero__copy">
+            <p class="about-hero__eyebrow">
+              <span class="about-hero__eyebrow-desktop">Acerca de mí</span>
+              <span class="about-hero__eyebrow-mobile">INICIO&nbsp;&nbsp;/&nbsp;&nbsp;ACERCA DE MÍ</span>
+            </p>
+            <h1 id="about-title">José Chay.</h1>
+            <p class="about-hero__subtitle">En la montaña, Tarzán.</p>
+          </div>
+
+          <div class="about-hero__portrait" aria-label="Retrato de José Chay en la montaña">
+            <img class="about-hero__disc" src={warmDisc.src} alt="" width="475" height="475" />
+            <img
+              class="about-hero__photo"
+              src={portrait.src}
+              alt="José Chay con equipo de montaña y mochila"
+              width="505"
+              height="803"
+            />
+          </div>
+
+          <div class="about-hero__body">
+            <p>
+              Mi nombre es José Chay (Tarzán), soy un programador que trabaja en Telus Digital, pero sobre todo soy un
+              apasionado de la naturaleza, el outdoor y el montañismo.
+            </p>
+            <p>
+              Actualmente soy guía de montaña y rescatista agreste nivel I, formo parte del staff de Nómadas GT y suelo
+              subir cerros, volcanes y montañas cada fin de semana. Me encanta ayudar a las personas a alcanzar cumbres,
+              brindarles apoyo y mostrarles lo capaces que son sus cuerpos cuando se lo proponen.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-story" aria-label="Historia personal">
+      <div class="about-story__inner container">
+        <article class="about-story__block">
+          <h2>Una pieza más<br class="about-story__desktop-break" /> del ecosistema.</h2>
+          <p>
+            Para mí el montañismo es un escape de la vida ruidosa y ajetreada de la ciudad. Cada caminata, cada
+            pendiente, los diferentes climas, la flora y la fauna me hacen sentir vivo y conectado con la naturaleza. Me
+            hace recordar que somos una pieza más del ecosistema.
+          </p>
+        </article>
+
+        <div class="about-story__divider" aria-hidden="true"></div>
+
+        <article class="about-story__block about-story__block--dream">
+          <h2>El inicio de un sueño.</h2>
+          <div class="about-story__copy">
+            <p>
+              De pequeño veía con fascinación las películas de alpinismo. Viniendo de un país tropical, durante años fue
+              una fantasía. Mi primera cumbre fue el Acatenango. Desde entonces he realizado nuevas cumbres, he corrido
+              mi primera maratón y he caminado hasta La Danta. Ahora me toca el Nevado del Tolima, mi primera expedición
+              de alta montaña. Más que la meta, es el inicio de un sueño.
+            </p>
+            <p>
+              Quiero seguir aprendiendo y llegar hasta donde se pueda y, si se puede, quiero que sea en el techo del
+              mundo… En Bitácora de Altura voy a contar esas aventuras y lo que voy aprendiendo en el camino.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <Footer variant="about" />
+  </main>
+</BaseLayout>

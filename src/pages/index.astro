@@ -4,7 +4,8 @@ import Navbar from '../components/Navbar.astro';
 import ExpeditionCard from '../components/ExpeditionCard.astro';
 import JournalCard from '../components/JournalCard.astro';
 import Footer from '../components/Footer.astro';
-import mountainIllustration from '../assets/mountain-illustration.svg';
+import fuegoPortada1 from '../assets/fuego-portada-1.webp';
+import fuegoPortada2 from '../assets/fuego-portada-2.webp';
 
 const expeditions = [
   { name: 'ACATENANGO', location: 'Guatemala • Volcanes', tone: 'acatenango' as const },
@@ -22,7 +23,27 @@ const journalEntries = [
 <BaseLayout>
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero__mountain" src={mountainIllustration.src} alt="" width="1440" height="460" />
+      <div class="hero__media" aria-hidden="true">
+        <img
+          class="hero__image hero__image--active"
+          src={fuegoPortada1.src}
+          alt=""
+          width="4320"
+          height="3240"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <img
+          class="hero__image"
+          src={fuegoPortada2.src}
+          alt=""
+          width="4288"
+          height="3216"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero__media-shade"></div>
+      </div>
       <div class="hero__inner">
         <Navbar />
         <div class="hero__copy container">
@@ -84,3 +105,19 @@ const journalEntries = [
     <Footer />
   </main>
 </BaseLayout>
+
+<script>
+  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const heroImages = Array.from(document.querySelectorAll<HTMLImageElement>('.hero__image'));
+
+  if (!mediaQuery.matches && heroImages.length > 1) {
+    let activeIndex = 0;
+
+    window.setInterval(() => {
+      const nextIndex = (activeIndex + 1) % heroImages.length;
+      heroImages[nextIndex].classList.add('hero__image--active');
+      heroImages[activeIndex].classList.remove('hero__image--active');
+      activeIndex = nextIndex;
+    }, 10000);
+  }
+</script>

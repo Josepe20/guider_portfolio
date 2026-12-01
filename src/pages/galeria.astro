@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import PageState from '../components/PageState.astro';
+---
+
+<BaseLayout title="Galería — Bitácora de Altura" description="Galería fotográfica de expediciones y aventuras.">
+  <main class="state-page state-page--light">
+    <Navbar page="standalone" />
+    <PageState variant="empty" />
+    <Footer />
+  </main>
+</BaseLayout>

@@ -1,13 +1,25 @@
-<footer class="footer">
+---
+interface Props {
+  variant?: 'default' | 'about';
+}
+
+const { variant = 'default' } = Astro.props;
+---
+
+<footer class:list={["footer", { 'footer--about': variant === 'about' }]}>
   <div class="footer__inner container">
     <div>
       <p class="footer__brand">BITÁCORA DE ALTURA</p>
-      <p class="footer__tagline">Historias que comienzan donde termina el camino.</p>
+      {variant === 'default' && <p class="footer__tagline">Historias que comienzan donde termina el camino.</p>}
     </div>
-    <nav class="footer__links" aria-label="Enlaces del pie de página">
-      <a href="#instagram">INSTAGRAM</a>
-      <a href="#contacto">CONTACTO</a>
-      <a href="#top">↑ VOLVER ARRIBA</a>
-    </nav>
+    {variant === 'about' ? (
+      <a class="footer__explore" href="/">EXPLORAR LA BITÁCORA</a>
+    ) : (
+      <nav class="footer__links" aria-label="Enlaces del pie de página">
+        <a href="#instagram">INSTAGRAM</a>
+        <a href="#contacto">CONTACTO</a>
+        <a href="#top">↑ VOLVER ARRIBA</a>
+      </nav>
+    )}
   </div>
 </footer>
