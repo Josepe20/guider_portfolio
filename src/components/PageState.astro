@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { variant } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
 
 const states = {
   'not-found': {
@@ -13,28 +14,28 @@ const states = {
     title: 'Este sendero no existe.',
     description: 'La página que buscas no forma parte de esta ruta.',
     actionLabel: 'VOLVER AL INICIO',
-    actionHref: '/',
+    actionHref: baseUrl,
   },
   'article-pending': {
     eyebrow: 'PRÓXIMAMENTE / BITÁCORA',
     title: 'Esta historia sigue en el camino.',
     description: 'Estoy preparando las fotos y los recuerdos de esta aventura. Pronto podrás leerla aquí.',
     actionLabel: 'VOLVER A LA BITÁCORA',
-    actionHref: '/#bitacora',
+    actionHref: `${baseUrl}#bitacora`,
   },
   empty: {
     eyebrow: 'GALERÍA / PRÓXIMAMENTE',
     title: 'Todavía hay historias por contar.',
     description: 'La colección se está preparando. Mientras tanto, puedes explorar las historias disponibles.',
     actionLabel: 'VER CONTENIDO DISPONIBLE',
-    actionHref: '/#bitacora',
+    actionHref: `${baseUrl}#bitacora`,
   },
   error: {
     eyebrow: 'AVISO / RUTA INTERRUMPIDA',
     title: 'Algo interrumpió el camino.',
     description: 'No pudimos cargar este contenido. Puedes intentarlo de nuevo o volver al inicio.',
     actionLabel: 'REINTENTAR',
-    actionHref: '/',
+    actionHref: baseUrl,
   },
 } as const;
 
@@ -52,7 +53,7 @@ const state = states[variant];
       ) : (
         <a class="cta" href={state.actionHref}>{state.actionLabel}</a>
       )}
-      {variant === 'error' && <a class="page-state__secondary-action" href="/">VOLVER AL INICIO</a>}
+      {variant === 'error' && <a class="page-state__secondary-action" href={baseUrl}>VOLVER AL INICIO</a>}
     </div>
   </div>
 </section>

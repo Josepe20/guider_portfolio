@@ -48,6 +48,6 @@ Ejecuta los comandos desde `guider_portfolio`:
 
 ## Despliegue
 
-El workflow `.github/workflows/deploy.yml` construye `dist/` y lo publica con GitHub Pages. El paso `configure-pages` intenta habilitar Pages automáticamente. Para permitir esa habilitación automática, crea un secret de repositorio llamado `PAGES_TOKEN` con permisos de escritura para Pages. Si Pages ya está habilitado desde `Settings > Pages > Build and deployment > GitHub Actions`, el `GITHUB_TOKEN` predeterminado es suficiente.
+El workflow `.github/workflows/deploy.yml` construye `dist/` y lo publica con GitHub Pages. En GitHub, configura `Settings > Pages > Build and deployment > GitHub Actions` como fuente de publicación. El workflow usa el `GITHUB_TOKEN` predeterminado, por lo que no necesitas crear `PAGES_TOKEN` mientras Pages ya esté habilitado.
 
 No se debe guardar el token en el repositorio. Un dominio personalizado futuro se puede añadir desde GitHub Pages sin cambiar la homepage.

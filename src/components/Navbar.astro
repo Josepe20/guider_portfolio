@@ -4,29 +4,29 @@ interface Props {
 }
 
 const { page = 'home' } = Astro.props;
-const homePrefix = page === 'home' ? '' : '/';
+const baseUrl = import.meta.env.BASE_URL;
 ---
 
 <header class="site-header container">
-  <a class="brand" href="/" aria-label="Bitácora de Altura, inicio">
-    <img class="brand__mark" src="/logo-bitacora-altura-2.svg" alt="" width="28" height="28" />
+  <a class="brand" href={baseUrl} aria-label="Bitácora de Altura, inicio">
+    <img class="brand__mark" src={`${baseUrl}logo-bitacora-altura-2.svg`} alt="" width="28" height="28" />
     <span>BITÁCORA DE ALTURA</span>
   </a>
 
   <nav class="desktop-nav" aria-label="Navegación principal">
-    <a href={`${homePrefix}#expediciones`}>EXPEDICIONES</a>
-    <a href={`${homePrefix}#bitacora`}>BITÁCORA</a>
-    <a href="/galeria/">GALERÍA</a>
-    <a href="/acerca-de-mi/" aria-current={page === 'about' ? 'page' : undefined}>ACERCA DE MÍ</a>
+    <a href={`${baseUrl}#expediciones`}>EXPEDICIONES</a>
+    <a href={`${baseUrl}#bitacora`}>BITÁCORA</a>
+    <a href={`${baseUrl}galeria/`}>GALERÍA</a>
+    <a href={`${baseUrl}acerca-de-mi/`} aria-current={page === 'about' ? 'page' : undefined}>ACERCA DE MÍ</a>
   </nav>
 
   <details class="mobile-nav">
     <summary aria-label="Abrir menú">☰</summary>
     <nav class="mobile-nav__links" aria-label="Navegación móvil">
-      <a href={`${homePrefix}#expediciones`}>EXPEDICIONES</a>
-      <a href={`${homePrefix}#bitacora`}>BITÁCORA</a>
-      <a href="/galeria/">GALERÍA</a>
-      <a href="/acerca-de-mi/" aria-current={page === 'about' ? 'page' : undefined}>ACERCA DE MÍ</a>
+      <a href={`${baseUrl}#expediciones`}>EXPEDICIONES</a>
+      <a href={`${baseUrl}#bitacora`}>BITÁCORA</a>
+      <a href={`${baseUrl}galeria/`}>GALERÍA</a>
+      <a href={`${baseUrl}acerca-de-mi/`} aria-current={page === 'about' ? 'page' : undefined}>ACERCA DE MÍ</a>
     </nav>
   </details>
 </header>
