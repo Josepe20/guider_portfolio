@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   output: 'static',
   site: 'https://josepe20.github.io',
-  base: '/guider_portfolio',
+  base: '/',
   trailingSlash: 'always',
   integrations: [mdx()],
   vite: {

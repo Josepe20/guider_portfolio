@@ -1,24 +1,30 @@
 ---
 interface Props {
-  variant?: 'default' | 'about';
+  variant?: "default" | "about";
 }
 
-const { variant = 'default' } = Astro.props;
+const { variant = "default" } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL;
 ---
 
-<footer class:list={["footer", { 'footer--about': variant === 'about' }]}>
+<footer class:list={["footer", { "footer--about": variant === "about" }]}>
   <div class="footer__inner container">
     <div>
       <p class="footer__brand">BITÁCORA DE ALTURA</p>
-      {variant === 'default' && <p class="footer__tagline">Historias que comienzan donde termina el camino.</p>}
+      {variant === "default" && (
+        <p class="footer__tagline">
+          Historias que comienzan donde termina el camino.
+        </p>
+      )}
     </div>
-    {variant === 'about' ? (
-      <a class="footer__explore" href={baseUrl}>EXPLORAR LA BITÁCORA</a>
+    {variant === "about" ? (
+      <a class="footer__explore" href={baseUrl}>
+        EXPLORAR LA BITÁCORA
+      </a>
     ) : (
       <nav class="footer__links" aria-label="Enlaces del pie de página">
-        <a href="#instagram">INSTAGRAM</a>
-        <a href="#contacto">CONTACTO</a>
+        <a href="https://www.instagram.com/josechay__">INSTAGRAM</a>
+        {/* <a href="#contacto">CONTACTO</a> */}
         <a href="#top">↑ VOLVER ARRIBA</a>
       </nav>
     )}

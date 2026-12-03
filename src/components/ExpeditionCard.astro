@@ -1,8 +1,10 @@
 ---
+import type { ExpeditionTone } from '../constants/expeditions';
+
 interface Props {
   name: string;
   location: string;
-  tone: 'acatenango' | 'tajumulco' | 'tolima';
+  tone: ExpeditionTone;
   href?: string;
 }
 
