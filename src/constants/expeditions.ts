@@ -6,10 +6,11 @@ export interface ExpeditionSummary {
   name: string;
   location: string;
   tone: ExpeditionTone;
+  href?: string;
 }
 
 export const EXPEDITIONS: readonly ExpeditionSummary[] = [
-  { name: 'ACATENANGO', location: 'Guatemala • Volcanes', tone: 'acatenango' },
+  { name: 'ACATENANGO', location: 'Guatemala • Volcanes', tone: 'acatenango', href: '/expediciones/acatenango/' },
   { name: 'TAJUMULCO', location: 'Guatemala • Alta montaña', tone: 'tajumulco' },
   { name: 'NEVADO DEL TOLIMA', location: 'Colombia • Próximamente', tone: 'tolima' },
 ];
