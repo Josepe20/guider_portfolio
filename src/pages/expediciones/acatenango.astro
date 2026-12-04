@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+const baseUrl = import.meta.env.BASE_URL;
+---
+<BaseLayout title="Volcan de Acatenango — Bitácora de Altura" description="Si vas a subir por primera vez, te cuento qué tenés enfrente y qué esperar del camino.">
+  <div class="expedition-page">
+    <div class="expedition-header"><Navbar page="standalone" /></div>
+    <main class="container expedition-article">
+      <article>
+<h1>Volcan de Acatenango</h1>
+<figure class="expedition-photo expedition-photo--left"><img src={`${baseUrl}images/acatenango/acatenango-1.webp`} width="1280" height="960" alt="José en el Acatenango con el volcán de Fuego al fondo" fetchpriority="high" /></figure>
+<p>Si vas a subir por primera vez, te cuento qué tenés enfrente y qué esperar del camino.</p>
+<h2>¿Qué tipo de volcán es y cuánto mide?</h2>
+<p>Es un estratovolcán, un volcán que se fue formando con capas de lava y material de distintas erupciones. Tiene dos cumbres: Yepocapa, al norte, y el Pico Mayor, también conocido como El Plato, que alcanza los 3,976 metros sobre el nivel del mar. Desde el campamento, si ves una columna de ceniza salir del cono de enfrente, estás viendo al volcán de Fuego.</p>
+<h2>¿Cuándo hizo erupción? ¿Sigue activo?</h2>
+<p>Su última erupción confirmada empezó en noviembre de 1972, entre las dos cumbres, con explosiones de vapor y ceniza. Las primeras erupciones bien documentadas ocurrieron entre 1924 y 1927. Si escuchás que está «dormido», pensá en un volcán en reposo: puede volver a hacer erupción y por eso se considera potencialmente activo.</p>
+<figure class="expedition-photo expedition-photo--right"><img src={`${baseUrl}images/acatenango/acatenango-2.webp`} width="1280" height="960" alt="Columna de ceniza del volcán de Fuego vista desde Acatenango" loading="lazy" /></figure>
+<h2>¿Hay alguna leyenda?</h2>
+<p>En el municipio de Acatenango se cuenta la del Puente del Brujo, sobre el río Xayá. Según una versión recogida por la USAC, unos brujos expulsados del pueblo se refugiaron bajo el puente. De ahí vendría su nombre. Es una de esas historias que también forman parte de conocer el lugar.</p>
+<h2>¿Qué esperar de la subida?</h2>
+<p>El paisaje cambia a medida que subís. Pasás de cultivos a bosque y, cerca de la cumbre, el terreno se abre y quedás más expuesto al viento. Si es tu primera vez, date permiso de ir a tu ritmo. Y si Fuego se deja ver entre las nubes, guardá un ratito para verlo antes de sacar el teléfono.</p>
+<figure class="expedition-photo expedition-photo--left"><img src={`${baseUrl}images/acatenango/acatenango-3.webp`} width="1600" height="1199" alt="Senderistas en la ladera de Acatenango al amanecer" loading="lazy" /></figure>
+<h2>¿Cómo llegar y por dónde se sube?</h2>
+<p>La Soledad es la ruta más conocida y la que usan la mayoría de los tours. Si salís de Antigua en carro, pasás por Pastores, Parramos y San José Calderas. También podés ir en shuttle. La subida arranca entre cultivos, con una buena pendiente desde el inicio.</p>
+<p>Por San Juan Alotenango también se puede subir. Desde Antigua llegás al pueblo pasando por Ciudad Vieja. Es una ruta menos frecuentada, así que confirmá con un guía local por dónde van a entrar y dónde se van a encontrar.</p>
+<p>En Google Maps · <a href="https://www.google.com/maps/search/?api=1&amp;query=14.53597,-90.88655">Inicio de La Soledad (14.53597, −90.88655)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=14.48397,-90.80470">Parque Central de Alotenango (14.48397, −90.80470, referencia en el pueblo)</a>.</p>
+<iframe class="expedition-map" title="Inicio de la ruta de La Soledad al Acatenango" src="https://www.google.com/maps?q=14.53597,-90.88655&amp;output=embed" width="800" height="420" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+<p class="expedition-sources">Fuentes: <a href="https://turismo-sigap.conap.gob.gt/rutas-turisticas/ruta-de-volcanes-paisaje-y-cultura-altiplano/parque-regional-municipal-astillero-municipal-volcan-de-acatenango/">CONAP</a> · <a href="https://volcano.si.edu/volcano.cfm?vn=342080">Smithsonian</a> · <a href="https://www.usgs.gov/observatories/yvo/news/active-dormant-and-extinct-clarifying-confusing-classifications">USGS</a> · <a href="https://www.digi.usac.edu.gt/bvirtual/informes/puihg/INF-2006-012.pdf#page=31">USAC</a> · <a href="https://www.volcanacatenango.com.gt/ubicacion-como-llegar-volcan-acatenango">Acceso por La Soledad</a> · <a href="https://selloq.inguat.gob.gt/index.php/es/multimedia/descargas/2-normas-tecnicas-guatemaltecas?download=16%3Anorma-tecnica-guatemaltecas-norma-228-001-agencias-operadoras-de-turismo-interno-y-receptivo-ascenso-de-volcanes-y-montanas#page=44">Rutas de ascenso (INGUAT)</a></p>
+
+      </article>
+      <a class="expedition-back" href={`${baseUrl}#expediciones`}>Volver a expediciones</a>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
+<style>
+  .expedition-page { background: var(--paper); color: var(--ink); }
+  .expedition-header { background: var(--forest); color: var(--paper); padding-bottom: 36px; }
+  .expedition-article { max-width: 1120px; padding-block: 72px 90px; }
+  article { display: flow-root; font-size: 1.125rem; line-height: 1.8; }
+  h1 { margin: 0 0 48px; font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.1; letter-spacing: -0.035em; }
+  h2 { margin: 32px 0 14px; font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.3; font-weight: 700; }
+  p { margin: 0 0 24px; }
+  article a, .expedition-back { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .expedition-photo { width: 48%; margin-top: 0; margin-bottom: 28px; }
+  .expedition-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .expedition-photo--left { float: left; clear: both; margin-left: 0; margin-right: 36px; }
+  .expedition-photo--right { float: right; clear: both; margin-right: 0; margin-left: 36px; }
+  .expedition-map { display: block; clear: both; width: 100%; height: 420px; border: 0; margin: 32px 0; border-radius: 8px; }
+  .expedition-sources { clear: both; padding-top: 24px; font-size: 0.875rem; }
+  .expedition-back { display: inline-block; margin-top: 32px; font-weight: 700; }
+  @media (max-width: 700px) {
+    .expedition-article { padding-block: 44px 60px; }
+    article { font-size: 1rem; }
+    .expedition-photo { float: none; width: 100%; margin: 28px 0; }
+    h1 { margin-bottom: 24px; }
+    .expedition-map { height: 320px; }
+  }
+</style>
+
