@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../Footer.astro';
+import Navbar from '../Navbar.astro';
+import PageState from '../PageState.astro';
+import { localeFromUrl, pageUrl } from '../../i18n/routes';
+import { useTranslations } from '../../i18n/ui';
+
+interface Props { variant: 'gallery' | 'notFound'; github404?: boolean; }
+const { variant, github404 = false } = Astro.props;
+const t = useTranslations(localeFromUrl(Astro.url));
+const baseUrl = import.meta.env.BASE_URL;
+const englishError = pageUrl('notFound', 'en');
+---
+
+<BaseLayout title={t(`${variant}.title`)} description={t(`${variant}.description`)}>
+  <main id="top" class:list={['state-page', variant === 'gallery' ? 'state-page--light' : 'state-page--dark']}>
+    <Navbar page="standalone" />
+    <PageState variant={variant === 'gallery' ? 'empty' : 'not-found'} />
+    <Footer />
+    {github404 && (
+      <script is:inline define:vars={{ baseUrl, englishError }}>
+        if (window.location.pathname.startsWith(`${baseUrl}en/`)) {
+          window.location.replace(englishError);
+        }
+      </script>
+    )}
+  </main>
+</BaseLayout>

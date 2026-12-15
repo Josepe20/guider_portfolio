@@ -1,0 +1,27 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { pageUrl, type AlternateLinks } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+import '../styles/expedition.css';
+
+interface Props { entry: CollectionEntry<'expeditions'>; alternates: AlternateLinks; }
+const { entry, alternates } = Astro.props;
+const { Content } = await render(entry);
+const t = useTranslations(entry.data.locale);
+---
+<BaseLayout title={`${entry.data.title} — Bitácora de Altura`} description={entry.data.description} alternates={alternates}>
+  <div id="top" class="expedition-page">
+    <div class="expedition-header"><Navbar page="standalone" alternates={alternates} /></div>
+    <main class="container expedition-article">
+      <article>
+        <h1>{entry.data.title}</h1>
+        <Content />
+      </article>
+      <a class="expedition-back" href={`${pageUrl('home', entry.data.locale)}#expediciones`}>{t('article.back')}</a>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

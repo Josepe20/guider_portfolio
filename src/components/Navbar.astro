@@ -1,32 +1,41 @@
 ---
+import LanguageSwitch from './LanguageSwitch.astro';
+import { localeFromUrl, pageUrl, type AlternateLinks } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
 interface Props {
   page?: 'home' | 'about' | 'standalone';
+  alternates?: AlternateLinks;
 }
 
-const { page = 'home' } = Astro.props;
+const { page = 'home', alternates } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL;
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const home = pageUrl('home', locale);
+const links = [
+  { href: `${home}#expediciones`, label: t('nav.expeditions') },
+  { href: `${home}#bitacora`, label: t('nav.journal') },
+  { href: pageUrl('gallery', locale), label: t('nav.gallery') },
+  { href: pageUrl('about', locale), label: t('nav.about'), current: page === 'about' },
+];
 ---
 
 <header class="site-header container">
-  <a class="brand" href={baseUrl} aria-label="Bitácora de Altura, inicio">
+  <a class="brand" href={home} aria-label={t('nav.home')}>
     <img class="brand__mark" src={`${baseUrl}logo-bitacora-altura-2.svg`} alt="" width="28" height="28" />
     <span>BITÁCORA DE ALTURA</span>
   </a>
 
-  <nav class="desktop-nav" aria-label="Navegación principal">
-    <a href={`${baseUrl}#expediciones`}>EXPEDICIONES</a>
-    <a href={`${baseUrl}#bitacora`}>BITÁCORA</a>
-    <a href={`${baseUrl}galeria/`}>GALERÍA</a>
-    <a href={`${baseUrl}acerca-de-mi/`} aria-current={page === 'about' ? 'page' : undefined}>ACERCA DE MÍ</a>
-  </nav>
-
-  <details class="mobile-nav">
-    <summary aria-label="Abrir menú">☰</summary>
-    <nav class="mobile-nav__links" aria-label="Navegación móvil">
-      <a href={`${baseUrl}#expediciones`}>EXPEDICIONES</a>
-      <a href={`${baseUrl}#bitacora`}>BITÁCORA</a>
-      <a href={`${baseUrl}galeria/`}>GALERÍA</a>
-      <a href={`${baseUrl}acerca-de-mi/`} aria-current={page === 'about' ? 'page' : undefined}>ACERCA DE MÍ</a>
+  <div class="header-actions">
+    <nav class="desktop-nav" aria-label={t('nav.main')}>
+      {links.map((link) => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}
     </nav>
-  </details>
+    <LanguageSwitch alternates={alternates} />
+    <details class="mobile-nav">
+      <summary aria-label={t('nav.open')}>☰</summary>
+      <nav class="mobile-nav__links" aria-label={t('nav.mobile')}>
+        {links.map((link) => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}
+      </nav>
+    </details>
+  </div>
 </header>

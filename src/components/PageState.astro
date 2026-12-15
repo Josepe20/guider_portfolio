@@ -1,4 +1,6 @@
 ---
+import { localeFromUrl, pageUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
 type StateVariant = 'not-found' | 'article-pending' | 'empty' | 'error';
 
 interface Props {
@@ -6,40 +8,17 @@ interface Props {
 }
 
 const { variant } = Astro.props;
-const baseUrl = import.meta.env.BASE_URL;
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const baseUrl = pageUrl('home', locale);
 
-const states = {
-  'not-found': {
-    eyebrow: '404 / SENDERO PERDIDO',
-    title: 'Este sendero no existe.',
-    description: 'La página que buscas no forma parte de esta ruta.',
-    actionLabel: 'VOLVER AL INICIO',
-    actionHref: baseUrl,
-  },
-  'article-pending': {
-    eyebrow: 'PRÓXIMAMENTE / BITÁCORA',
-    title: 'Esta historia sigue en el camino.',
-    description: 'Estoy preparando las fotos y los recuerdos de esta aventura. Pronto podrás leerla aquí.',
-    actionLabel: 'VOLVER A LA BITÁCORA',
-    actionHref: `${baseUrl}#bitacora`,
-  },
-  empty: {
-    eyebrow: 'GALERÍA / PRÓXIMAMENTE',
-    title: 'Todavía hay historias por contar.',
-    description: 'La colección se está preparando. Mientras tanto, puedes explorar las historias disponibles.',
-    actionLabel: 'VER CONTENIDO DISPONIBLE',
-    actionHref: `${baseUrl}#bitacora`,
-  },
-  error: {
-    eyebrow: 'AVISO / RUTA INTERRUMPIDA',
-    title: 'Algo interrumpió el camino.',
-    description: 'No pudimos cargar este contenido. Puedes intentarlo de nuevo o volver al inicio.',
-    actionLabel: 'REINTENTAR',
-    actionHref: baseUrl,
-  },
-} as const;
-
-const state = states[variant];
+const state = {
+  eyebrow: t(`state.${variant}.eyebrow`),
+  title: t(`state.${variant}.title`),
+  description: t(`state.${variant}.description`),
+  actionLabel: t(`state.${variant}.action`),
+  actionHref: variant === 'article-pending' || variant === 'empty' ? `${baseUrl}#bitacora` : baseUrl,
+};
 ---
 
 <section class:list={['page-state', `page-state--${variant}`]} aria-labelledby={`page-state-${variant}`}>
@@ -53,7 +32,7 @@ const state = states[variant];
       ) : (
         <a class="cta" href={state.actionHref}>{state.actionLabel}</a>
       )}
-      {variant === 'error' && <a class="page-state__secondary-action" href={baseUrl}>VOLVER AL INICIO</a>}
+      {variant === 'error' && <a class="page-state__secondary-action" href={baseUrl}>{t('state.not-found.action')}</a>}
     </div>
   </div>
 </section>

@@ -1,10 +1,17 @@
+import type { Locale } from '../i18n/config';
+import { useTranslations } from '../i18n/ui';
+
 export interface JournalEntrySummary {
   category: string;
   title: string;
 }
 
-export const JOURNAL_ENTRIES: readonly JournalEntrySummary[] = [
-  { category: 'ANTES DE LA CUMBRE', title: 'Qué llevo en mi mochila de montaña' },
-  { category: 'CRÓNICAS', title: 'La magia de caminar antes del amanecer' },
-  { category: 'GUÍAS', title: 'Cómo prepararte para tu primer volcán' },
-];
+export function getJournalEntries(locale: Locale): readonly JournalEntrySummary[] {
+  const t = useTranslations(locale);
+  return [
+    { category: t('journal.packingCategory'), title: t('journal.packingTitle') },
+    { category: t('journal.dawnCategory'), title: t('journal.dawnTitle') },
+    { category: t('journal.firstCategory'), title: t('journal.firstTitle') },
+  ];
+
+}

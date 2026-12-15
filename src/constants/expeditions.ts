@@ -1,3 +1,7 @@
+import type { Locale } from '../i18n/config';
+import { articleUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+
 export const EXPEDITION_TONES = ['acatenango', 'tajumulco', 'tolima'] as const;
 
 export type ExpeditionTone = (typeof EXPEDITION_TONES)[number];
@@ -10,14 +14,18 @@ export interface ExpeditionSummary {
   image?: string;
 }
 
-export const EXPEDITIONS: readonly ExpeditionSummary[] = [
-  {
-    name: 'ACATENANGO',
-    location: 'Guatemala • Volcanes',
-    tone: 'acatenango',
-    href: '/expediciones/acatenango/',
-    image: 'images/acatenango/acatenango-1.webp',
-  },
-  { name: 'TAJUMULCO', location: 'Guatemala • Alta montaña', tone: 'tajumulco' },
-  { name: 'NEVADO DEL TOLIMA', location: 'Colombia • Próximamente', tone: 'tolima' },
-];
+export function getExpeditions(locale: Locale): readonly ExpeditionSummary[] {
+  const t = useTranslations(locale);
+  return [
+    {
+      name: 'ACATENANGO',
+      location: t('expedition.volcanoes'),
+      tone: 'acatenango',
+      href: articleUrl('expeditions', locale, 'acatenango'),
+      image: 'images/acatenango/acatenango-1.webp',
+    },
+    { name: 'TAJUMULCO', location: t('expedition.highMountain'), tone: 'tajumulco' },
+    { name: 'NEVADO DEL TOLIMA', location: t('expedition.soon'), tone: 'tolima' },
+  ];
+
+}

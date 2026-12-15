@@ -1,0 +1,148 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../Navbar.astro";
+import ExpeditionCard from "../ExpeditionCard.astro";
+import JournalCard from "../JournalCard.astro";
+import Footer from "../Footer.astro";
+import { getExpeditions } from "../../constants/expeditions";
+import { getJournalEntries } from "../../constants/journal";
+import fuegoPortada1 from "../../assets/fuego-portada-1.webp";
+import fuegoPortada2 from "../../assets/fuego-portada-2.webp";
+import { localeFromUrl } from '../../i18n/routes';
+import { useTranslations } from '../../i18n/ui';
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const expeditions = getExpeditions(locale);
+const entries = getJournalEntries(locale);
+---
+
+<BaseLayout>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <img
+          class="hero__image hero__image--active"
+          src={fuegoPortada1.src}
+          alt=""
+          width="4320"
+          height="3240"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <img
+          class="hero__image"
+          src={fuegoPortada2.src}
+          alt=""
+          width="4288"
+          height="3216"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero__media-shade"></div>
+      </div>
+      <div class="hero__inner">
+        <Navbar />
+        <div class="hero__copy container">
+          <p class="eyebrow">{t('home.eyebrow')}</p>
+          <h1 class="display-title" id="hero-title">
+            {t('home.titleFirst')}
+            <br />
+            {t('home.titleLast')}
+          </h1>
+          <p class="hero__summary">
+            {t('home.summaryFirst')}
+            <br class="hidden sm:block" />
+            {t('home.summaryLast')}
+          </p>
+          <a class="cta" href="#expediciones">
+            {t('home.explore')}&nbsp; ↗
+          </a>
+        </div>
+        <p class="hero__meta container">
+          <a href="https://www.instagram.com/josechay__">INSTAGRAM</a>
+        </p>
+      </div>
+    </section>
+
+    <section
+      class="path-section"
+      id="expediciones"
+      aria-labelledby="path-title"
+    >
+      <div class="container">
+        <p class="eyebrow">{t('home.pathEyebrow')}</p>
+        <h2 class="section-title" id="path-title">
+          {t('home.pathTitle')}
+        </h2>
+        <p class="path-section__intro">
+          {t('home.pathIntro')}
+        </p>
+
+        <div class="expeditions">
+          <h3 class="expeditions__title">{t('home.featured')}</h3>
+          <div class="expedition-grid">
+            {expeditions.map((expedition) => (
+              <ExpeditionCard {...expedition} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="journal-section"
+      id="bitacora"
+      aria-labelledby="journal-title"
+    >
+      <div class="container">
+        <p class="eyebrow">{t('home.journalEyebrow')}</p>
+        <h2 class="section-title journal-section__title" id="journal-title">
+          {t('home.journalTitle')}
+        </h2>
+        <p class="journal-section__intro">
+          {t('home.journalIntro')}
+        </p>
+        <div class="journal-grid">
+          {entries.map((entry) => (
+            <JournalCard {...entry} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="sr-only" aria-label={t('home.galleryLabel')}>
+      <h2>{t('home.galleryTitle')}</h2>
+      <p>{t('home.galleryIntro')}</p>
+    </section>
+
+    <section id="sobre-mi" class="sr-only" aria-label={t('home.aboutLabel')}>
+      <h2>{t('home.aboutLabel')}</h2>
+      <p>{t('home.aboutIntro')}</p>
+    </section>
+
+    <section id="contacto" class="sr-only" aria-label={t('home.contact')}>
+      <h2>{t('home.contact')}</h2>
+      <p>{t('home.contactIntro')}</p>
+    </section>
+
+    <Footer />
+  </main>
+</BaseLayout>
+
+<script>
+  const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const heroImages = Array.from(
+    document.querySelectorAll<HTMLImageElement>(".hero__image"),
+  );
+
+  if (!mediaQuery.matches && heroImages.length > 1) {
+    let activeIndex = 0;
+
+    window.setInterval(() => {
+      const nextIndex = (activeIndex + 1) % heroImages.length;
+      heroImages[nextIndex].classList.add("hero__image--active");
+      heroImages[activeIndex].classList.remove("hero__image--active");
+      activeIndex = nextIndex;
+    }, 10000);
+  }
+</script>

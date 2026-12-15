@@ -7,10 +7,16 @@ const sharedSchema = z.object({
   description: z.string(),
   publishedAt: z.coerce.date(),
   locale: z.enum(['es', 'en']).default('es'),
+  translationKey: z.string(),
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
 });
 
 const expeditions = defineCollection({
-  type: 'content',
+  loader: glob({
+    pattern: '**/*.{md,mdx}',
+    base: './src/content/expeditions',
+    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
+  }),
   schema: sharedSchema.extend({
     location: z.string(),
     difficulty: z.string().optional(),
@@ -18,7 +24,11 @@ const expeditions = defineCollection({
 });
 
 const journal = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/journal' }),
+  loader: glob({
+    pattern: '**/*.{md,mdx}',
+    base: './src/content/journal',
+    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
+  }),
   schema: sharedSchema.extend({
     category: z.string(),
     readingTime: z.number().int().positive().optional(),
