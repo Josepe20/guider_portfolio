@@ -11,6 +11,7 @@ const pairs = [
   ['galeria/', 'en/gallery/'],
   ['expediciones/acatenango/', 'en/expeditions/acatenango/'],
   ['bitacora/nevado-del-tolima/', 'en/journal/nevado-del-tolima/'],
+  ['bitacora/que-llevo-en-mi-mochila/', 'en/journal/what-i-carry-in-my-hiking-backpack/'],
   ['404.html', 'en/404/'],
 ];
 
@@ -78,4 +79,25 @@ for (const path of ['expediciones/acatenango/', 'en/expeditions/acatenango/']) {
   assert.match(html, /<iframe[^>]+title="[^"]+"[^>]+google\.com\/maps/);
 }
 
-console.log(`Verified ${pageCount} pages: ES/EN switches, translated UI, hreflang, photos, map and deployment-safe local links.`);
+for (const [path, homePath] of [
+  ['bitacora/que-llevo-en-mi-mochila/', ''],
+  ['en/journal/what-i-carry-in-my-hiking-backpack/', 'en/'],
+]) {
+  const html = readFileSync(outputFile(`${base}${path}`), 'utf8');
+  const splitSides = [...html.matchAll(/class="journal-split journal-split--(left|right)"/g)].map((match) => match[1]);
+  assert.deepEqual(splitSides, ['left', 'right'], `Wrong photo layout: ${path}`);
+  assert.equal([...html.matchAll(/<li\b/g)].length, 23, `Missing packing list items: ${path}`);
+  assert.equal([...html.matchAll(/<ul\b/g)].length, 4, `Wrong packing list groups: ${path}`);
+  assert.doesNotMatch(html, /<input\b/, `Packing lists must be read-only: ${path}`);
+  assert.match(html, /Fructibus/);
+  assert.match(html, /Eden Aviv/);
+  assert.equal([...html.matchAll(/href="https:\/\/creativecommons.org\/publicdomain\/zero\/1.0\/"/g)].length, 2);
+  const photos = [...html.matchAll(/<img\b[^>]*src="[^"]*images\/mochila\/[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(photos.length, 2);
+  assert.ok(photos.every((tag) => attribute(tag, 'alt')?.length > 20));
+  assert.ok(photos.every((tag) => attribute(tag, 'src').endsWith('.webp')));
+  const home = readFileSync(outputFile(`${base}${homePath}`), 'utf8');
+  assert.ok(home.includes(`href="${base}${path}"`), `Missing homepage entry: ${path}`);
+}
+
+console.log(`Verified ${pageCount} pages: ES/EN switches, translated UI, hreflang, photos, map, packing lists and deployment-safe local links.`);

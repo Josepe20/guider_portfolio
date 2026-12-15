@@ -1,0 +1,46 @@
+---
+import { BACKPACK_PHOTOS } from '../constants/backpackPhotos';
+import { localeFromUrl } from '../i18n/routes';
+
+interface Props {
+  image: keyof typeof BACKPACK_PHOTOS;
+  side: 'left' | 'right';
+}
+const { image, side } = Astro.props;
+const photo = BACKPACK_PHOTOS[image];
+const locale = localeFromUrl(Astro.url);
+---
+
+<section class={`journal-split journal-split--${side}`}>
+  <figure class="journal-split__media">
+    <img
+      src={`${import.meta.env.BASE_URL}${photo.file}`}
+      alt={photo.alt[locale]}
+      width={photo.width}
+      height={photo.height}
+      loading={side === 'left' ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <figcaption>
+      {photo.caption[locale]} <a href={photo.source}>{photo.author}</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>
+    </figcaption>
+  </figure>
+  <div class="journal-split__copy"><slot /></div>
+</section>
+
+<style>
+  .journal-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(28px, 4vw, 64px); margin-block: 48px 64px; }
+  .journal-split__media { min-width: 0; margin: 0; }
+  .journal-split__media img { display: block; width: 100%; height: auto; max-height: 600px; object-fit: contain; border-radius: 8px; }
+  .journal-split__media figcaption { margin-top: 12px; color: var(--forest-soft); font-size: 0.8125rem; line-height: 1.6; }
+  .journal-split__media a { text-decoration: underline; text-underline-offset: 3px; }
+  .journal-split__copy { min-width: 0; }
+  .journal-split__copy :global(h2:first-child) { margin-top: 0; }
+  .journal-split--right .journal-split__media { grid-column: 2; grid-row: 1; }
+  .journal-split--right .journal-split__copy { grid-column: 1; grid-row: 1; }
+  @media (max-width: 760px) {
+    .journal-split { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-block: 36px 48px; }
+    .journal-split--right .journal-split__media, .journal-split--right .journal-split__copy { grid-column: auto; grid-row: auto; }
+    .journal-split__media img { max-height: 460px; }
+  }
+</style>
