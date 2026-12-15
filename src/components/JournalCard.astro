@@ -1,4 +1,6 @@
 ---
+import { localeFromUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
 interface Props {
   category: string;
   title: string;
@@ -6,10 +8,11 @@ interface Props {
 }
 
 const { category, title, href = '#' } = Astro.props;
+const t = useTranslations(localeFromUrl(Astro.url));
 ---
 
 <article class="journal-card">
   <p class="journal-card__category">{category}</p>
   <h3 class="journal-card__title">{title}</h3>
-  <a class="journal-card__link" href={href}>LEER HISTORIA&nbsp; ↗</a>
+  <a class="journal-card__link" href={href}>{t('card.read')}&nbsp; ↗</a>
 </article>

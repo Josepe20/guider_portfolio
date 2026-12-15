@@ -1,0 +1,6 @@
+---
+import { localeFromUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(localeFromUrl(Astro.url));
+---
+<iframe class="expedition-map" title={t('map.title')} src="https://www.google.com/maps?q=14.53597,-90.88655&amp;output=embed" width="800" height="420" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>

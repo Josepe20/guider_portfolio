@@ -1,0 +1,35 @@
+---
+import type { AlternateLinks } from '../i18n/routes';
+import { localeFromUrl, pageAlternates } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+
+interface Props { alternates?: AlternateLinks; }
+const locale = localeFromUrl(Astro.url);
+const target = locale === 'es' ? 'en' : 'es';
+const { alternates = pageAlternates(Astro.url) } = Astro.props;
+const t = useTranslations(locale);
+const href = alternates[target];
+---
+
+{href && (
+  <a class="language-switch" href={href} hreflang={target} lang={target} aria-label={t('nav.switch')} title={t('nav.switch')} data-language-switch>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M3 5h12M9 3v2M5 5c1 6 5 9 9 11M13 5c-1 5-5 9-10 12M13 21l4-10 4 10M14.2 18h5.6" />
+    </svg>
+    <span>{target.toUpperCase()}</span>
+  </a>
+)}
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-language-switch]').forEach((link) => {
+    const destination = new URL(link.href);
+    destination.search = window.location.search;
+    destination.hash = window.location.hash;
+    link.href = destination.href;
+    link.addEventListener('click', () => {
+      const destination = new URL(link.href);
+      destination.hash = window.location.hash;
+      link.href = destination.href;
+    });
+  });
+</script>

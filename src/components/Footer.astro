@@ -1,10 +1,14 @@
 ---
+import { localeFromUrl, pageUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
 interface Props {
   variant?: "default" | "about";
 }
 
 const { variant = "default" } = Astro.props;
-const baseUrl = import.meta.env.BASE_URL;
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const home = pageUrl('home', locale);
 ---
 
 <footer class:list={["footer", { "footer--about": variant === "about" }]}>
@@ -13,19 +17,18 @@ const baseUrl = import.meta.env.BASE_URL;
       <p class="footer__brand">BITÁCORA DE ALTURA</p>
       {variant === "default" && (
         <p class="footer__tagline">
-          Historias que comienzan donde termina el camino.
+          {t('footer.tagline')}
         </p>
       )}
     </div>
     {variant === "about" ? (
-      <a class="footer__explore" href={baseUrl}>
-        EXPLORAR LA BITÁCORA
+      <a class="footer__explore" href={home}>
+        {t('footer.explore')}
       </a>
     ) : (
-      <nav class="footer__links" aria-label="Enlaces del pie de página">
+      <nav class="footer__links" aria-label={t('footer.links')}>
         <a href="https://www.instagram.com/josechay__">INSTAGRAM</a>
-        {/* <a href="#contacto">CONTACTO</a> */}
-        <a href="#top">↑ VOLVER ARRIBA</a>
+        <a href="#top">{t('footer.top')}</a>
       </nav>
     )}
   </div>

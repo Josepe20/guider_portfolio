@@ -1,0 +1,12 @@
+---
+import JournalPage from '../../../components/pages/JournalPage.astro';
+import { localizedArticlePaths } from '../../../lib/content';
+import type { CollectionEntry } from 'astro:content';
+import type { AlternateLinks } from '../../../i18n/routes';
+
+export async function getStaticPaths() {
+  return localizedArticlePaths('journal', 'en');
+}
+interface Props { entry: CollectionEntry<'journal'>; alternates: AlternateLinks; }
+---
+<JournalPage {...Astro.props} />

@@ -1,0 +1,12 @@
+---
+import ExpeditionLayout from '../../../layouts/ExpeditionLayout.astro';
+import { localizedArticlePaths } from '../../../lib/content';
+import type { CollectionEntry } from 'astro:content';
+import type { AlternateLinks } from '../../../i18n/routes';
+
+export async function getStaticPaths() {
+  return localizedArticlePaths('expeditions', 'en');
+}
+interface Props { entry: CollectionEntry<'expeditions'>; alternates: AlternateLinks; }
+---
+<ExpeditionLayout {...Astro.props} />

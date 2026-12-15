@@ -1,5 +1,7 @@
 ---
 import type { ExpeditionTone } from '../constants/expeditions';
+import { localeFromUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
 
 interface Props {
   name: string;
@@ -10,10 +12,11 @@ interface Props {
 }
 
 const { name, location, tone, href = '#', image } = Astro.props;
+const t = useTranslations(localeFromUrl(Astro.url));
 ---
 
 <article class="expedition-card">
-  <a href={href} aria-label={`Ver expedición ${name}`}>
+  <a href={href} aria-label={`${t('card.expedition')} ${name}`}>
     <div class={`expedition-card__visual expedition-card__visual--${tone}`}>
       {image && (
         <img

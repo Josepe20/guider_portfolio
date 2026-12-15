@@ -1,0 +1,14 @@
+---
+interface Props {
+  file: string;
+  alt: string;
+  side: 'left' | 'right';
+  width: number;
+  height: number;
+  priority?: boolean;
+}
+const { file, alt, side, width, height, priority = false } = Astro.props;
+---
+<figure class={`expedition-photo expedition-photo--${side}`}>
+  <img src={`${import.meta.env.BASE_URL}${file}`} alt={alt} width={width} height={height} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
+</figure>

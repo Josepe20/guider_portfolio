@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../Footer.astro';
+import Navbar from '../Navbar.astro';
+import portrait from '../../assets/about/jose-chay-portrait.png';
+import warmDisc from '../../assets/about/warm-disc.svg';
+import { localeFromUrl } from '../../i18n/routes';
+import { useTranslations } from '../../i18n/ui';
+const t = useTranslations(localeFromUrl(Astro.url));
+---
+
+<BaseLayout
+  title={t('about.title')}
+  description={t('about.description')}
+>
+  <main id="top" class="about-page">
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero__inner container">
+        <Navbar page="about" />
+
+        <div class="about-hero__content">
+          <div class="about-hero__copy">
+            <p class="about-hero__eyebrow">
+              <span class="about-hero__eyebrow-desktop">{t('about.label')}</span>
+              <span class="about-hero__eyebrow-mobile">{t('about.breadcrumb')}</span>
+            </p>
+            <h1 id="about-title">José Chay.</h1>
+            <p class="about-hero__subtitle">{t('about.subtitle')}</p>
+          </div>
+
+          <div class="about-hero__portrait" aria-label={t('about.portraitLabel')}>
+            <img class="about-hero__disc" src={warmDisc.src} alt="" width="475" height="475" />
+            <img
+              class="about-hero__photo"
+              src={portrait.src}
+              alt={t('about.portraitAlt')}
+              width="505"
+              height="803"
+            />
+          </div>
+
+          <div class="about-hero__body">
+            <p>{t('about.intro')}</p>
+            <p>{t('about.guiding')}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-story" aria-label={t('about.storyLabel')}>
+      <div class="about-story__inner container">
+        <article class="about-story__block">
+          <h2>{t('about.ecosystemFirst')}<br class="about-story__desktop-break" /> {t('about.ecosystemLast')}</h2>
+          <p>{t('about.ecosystem')}</p>
+        </article>
+
+        <div class="about-story__divider" aria-hidden="true"></div>
+
+        <article class="about-story__block about-story__block--dream">
+          <h2>{t('about.dreamTitle')}</h2>
+          <div class="about-story__copy">
+            <p>{t('about.dream')}</p>
+            <p>{t('about.future')}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <Footer variant="about" />
+  </main>
+</BaseLayout>

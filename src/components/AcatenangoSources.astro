@@ -1,0 +1,6 @@
+---
+import { localeFromUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(localeFromUrl(Astro.url));
+---
+<p class="expedition-sources">{t('article.sources')} <a href="https://turismo-sigap.conap.gob.gt/rutas-turisticas/ruta-de-volcanes-paisaje-y-cultura-altiplano/parque-regional-municipal-astillero-municipal-volcan-de-acatenango/">CONAP</a> · <a href="https://volcano.si.edu/volcano.cfm?vn=342080">Smithsonian</a> · <a href="https://www.usgs.gov/observatories/yvo/news/active-dormant-and-extinct-clarifying-confusing-classifications">USGS</a> · <a href="https://www.digi.usac.edu.gt/bvirtual/informes/puihg/INF-2006-012.pdf#page=31">USAC</a> · <a href="https://www.volcanacatenango.com.gt/ubicacion-como-llegar-volcan-acatenango">{t('article.soledadSource')}</a> · <a href="https://selloq.inguat.gob.gt/index.php/es/multimedia/descargas/2-normas-tecnicas-guatemaltecas?download=16%3Anorma-tecnica-guatemaltecas-norma-228-001-agencias-operadoras-de-turismo-interno-y-receptivo-ascenso-de-volcanes-y-montanas#page=44">{t('article.routesSource')}</a></p>
