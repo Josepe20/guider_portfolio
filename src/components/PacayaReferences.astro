@@ -1,0 +1,47 @@
+---
+import { localeFromUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const place = 'Centro de visitantes Volcán Pacaya, San Vicente Pacaya, Guatemala';
+const query = encodeURIComponent(place);
+const copy = locale === 'es'
+  ? {
+      mapTitle: 'Centro de visitantes del Parque Nacional Volcán Pacaya',
+      openMap: 'Abrir el centro de visitantes en Google Maps',
+      accessNote: 'El mapa señala el centro de visitantes. Confirmá con el guía dónde empieza tu recorrido.',
+      sunset: 'Cerro Chino al atardecer',
+      sunrise: 'Cerro Grande al amanecer',
+    }
+  : {
+      mapTitle: 'Pacaya Volcano National Park visitor center',
+      openMap: 'Open the visitor center in Google Maps',
+      accessNote: 'The map shows the visitor center. Confirm the starting point for your hike with your guide.',
+      sunset: 'Cerro Chino sunset hike',
+      sunrise: 'Cerro Grande sunrise hike',
+    };
+---
+
+<p class="expedition-sources">
+  {t('article.sources')}
+  <a href="https://sen.ine.gob.gt/wp-content/uploads/2023/09/INS-DG-UV-RT-001-2020-v.2.pdf#page=11">INSIVUMEH (2020)</a>,
+  <a href="https://volcano.si.edu/volcano.cfm?vn=342110">Smithsonian</a>,
+  <a href="https://revistas.ucr.ac.cr/index.php/rgeologica/article/download/2502/3017/11837?inline=1">Revista Geológica de América Central</a>,
+  <a href="https://biblioteca.usac.edu.gt/EPS/07/07_10455.pdf#page=10">USAC</a>,
+  <a href="https://turismo-sigap.conap.gob.gt/rutas-turisticas/ruta-de-montanas-y-playas-boca-costa-pacifico/parque-nacional-volcan-pacaya-y-laguna-de-calderas/">CONAP</a>,
+  <a href="https://www.nomadas.gt/event-details/atardecer-en-el-volcan-de-pacaya-10">{copy.sunset}</a>,
+  <a href="https://www.nomadas.gt/event-details/cerro-grande-volcan-pacaya-4">{copy.sunrise}</a>,
+  <a href="https://prensa.gob.gt/comunicado/asciende-volcanes-con-seguridad-y-prevencion">CONRED</a>.
+</p>
+<p>{copy.accessNote} <a href={`https://www.google.com/maps/search/?api=1&query=${query}`}>{copy.openMap}</a>.</p>
+<iframe
+  class="expedition-map"
+  title={copy.mapTitle}
+  src={`https://www.google.com/maps?q=${query}&output=embed&z=13`}
+  width="800"
+  height="420"
+  loading="lazy"
+  allowfullscreen
+  referrerpolicy="no-referrer-when-downgrade"
+></iframe>

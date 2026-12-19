@@ -117,6 +117,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .expedition-grid, .journal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
 .expedition-card__visual { position: relative; aspect-ratio: 394 / 290; overflow: hidden; border-radius: 8px; }
 .expedition-card__visual--acatenango { background: #496454; }
+.expedition-card__visual--pacaya { background: var(--forest); }
 .expedition-card__visual--tajumulco { background: var(--mountain-sage); }
 .expedition-card__visual--tolima { background: #657c77; }
 .expedition-card__arrow { position: absolute; top: 20px; right: 10px; color: white; font-size: 1.8125rem; line-height: 1; }
