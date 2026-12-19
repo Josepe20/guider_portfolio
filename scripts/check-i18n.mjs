@@ -10,6 +10,7 @@ const pairs = [
   ['acerca-de-mi/', 'en/about/'],
   ['galeria/', 'en/gallery/'],
   ['expediciones/acatenango/', 'en/expeditions/acatenango/'],
+  ['expediciones/pacaya/', 'en/expeditions/pacaya/'],
   ['bitacora/nevado-del-tolima/', 'en/journal/nevado-del-tolima/'],
   ['bitacora/que-llevo-en-mi-mochila/', 'en/journal/what-i-carry-in-my-hiking-backpack/'],
   ['404.html', 'en/404/'],
