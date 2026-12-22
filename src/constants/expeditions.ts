@@ -2,7 +2,7 @@ import type { Locale } from '../i18n/config';
 import { articleUrl } from '../i18n/routes';
 import { useTranslations } from '../i18n/ui';
 
-export const EXPEDITION_TONES = ['acatenango', 'pacaya', 'tajumulco', 'tolima'] as const;
+export const EXPEDITION_TONES = ['acatenango', 'pacaya', 'ilamatepec', 'tajumulco', 'tolima'] as const;
 
 export type ExpeditionTone = (typeof EXPEDITION_TONES)[number];
 
@@ -30,6 +30,13 @@ export function getExpeditions(locale: Locale): readonly ExpeditionSummary[] {
       tone: 'pacaya',
       href: articleUrl('expeditions', locale, 'pacaya'),
       image: 'images/pacaya/pacaya-2.webp',
+    },
+    {
+      name: 'ILAMATEPEC',
+      location: t('expedition.elSalvadorVolcanoes'),
+      tone: 'ilamatepec',
+      href: articleUrl('expeditions', locale, 'ilamatepec'),
+      image: 'images/ilamatepec/crater.webp',
     },
     { name: 'TAJUMULCO', location: t('expedition.highMountain'), tone: 'tajumulco' },
     { name: 'NEVADO DEL TOLIMA', location: t('expedition.soon'), tone: 'tolima' },

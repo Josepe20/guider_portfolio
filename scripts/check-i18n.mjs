@@ -11,6 +11,7 @@ const pairs = [
   ['galeria/', 'en/gallery/'],
   ['expediciones/acatenango/', 'en/expeditions/acatenango/'],
   ['expediciones/pacaya/', 'en/expeditions/pacaya/'],
+  ['expediciones/ilamatepec/', 'en/expeditions/ilamatepec/'],
   ['bitacora/nevado-del-tolima/', 'en/journal/nevado-del-tolima/'],
   ['bitacora/que-llevo-en-mi-mochila/', 'en/journal/what-i-carry-in-my-hiking-backpack/'],
   ['404.html', 'en/404/'],

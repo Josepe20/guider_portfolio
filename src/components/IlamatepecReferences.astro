@@ -1,0 +1,47 @@
+---
+import { localeFromUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const query = encodeURIComponent('Parque Recreativo Cerro Verde, El Salvador');
+const copy = locale === 'es'
+  ? {
+      mapTitle: 'Parque Recreativo Cerro Verde, El Salvador',
+      openMap: 'Ver el Parque Recreativo Cerro Verde en Google Maps',
+      environment: 'Ministerio de Medio Ambiente de El Salvador',
+      education: 'Ministerio de Educación de El Salvador',
+      tourism: 'Instituto Salvadoreño de Turismo',
+      road: 'Acceso desde San Salvador',
+    }
+  : {
+      mapTitle: 'Cerro Verde Recreational Park, El Salvador',
+      openMap: 'View Cerro Verde Recreational Park in Google Maps',
+      environment: 'El Salvador Ministry of Environment',
+      education: 'El Salvador Ministry of Education',
+      tourism: 'Salvadoran Tourism Institute',
+      road: 'Getting there from San Salvador',
+    };
+---
+
+<p class="expedition-sources">
+  {t('article.sources')}
+  <a href="https://www.ambiente.gob.sv/asi-se-monitorea-el-volcan-de-santa-ana-para-estar-preparados/">{copy.environment}</a>,
+  <a href="https://volcano.si.edu/volcano.cfm?vn=343020">Smithsonian</a>,
+  <a href="https://www.snet.gob.sv/Geologia/Vulcanologia/amenazas/MAPAVSA.pdf#page=1">SNET</a>,
+  <a href="https://www.mined.gob.sv/nawat/modulos/taksalis_5/modulo%205.pdf#page=92">{copy.education}</a>,
+  <a href="https://elsalvador.travel/esp/volcan-de-santa-ana-ilamatepec/">El Salvador Travel</a>,
+  <a href="https://istu.gob.sv/parques-naturales/parque-natural-cerro-verde/">{copy.tourism}</a>,
+  <a href="https://www.elsalvador.travel/category/nature/">{copy.road}</a>.
+</p>
+<p><a href={`https://www.google.com/maps/search/?api=1&query=${query}`}>{copy.openMap}</a></p>
+<iframe
+  class="expedition-map"
+  title={copy.mapTitle}
+  src={`https://www.google.com/maps?q=${query}&output=embed&z=13`}
+  width="800"
+  height="420"
+  loading="lazy"
+  allowfullscreen
+  referrerpolicy="no-referrer-when-downgrade"
+></iframe>
