@@ -11,29 +11,19 @@ const sharedSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
 });
 
-const expeditions = defineCollection({
-  loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/expeditions',
-    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
-  }),
+const blogs = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content', generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, '') }),
   schema: sharedSchema.extend({
-    location: z.string(),
+    location: z.string().optional(),
     difficulty: z.string().optional(),
-  }),
-});
-
-const journal = defineCollection({
-  loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/journal',
-    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
-  }),
-  schema: sharedSchema.extend({
-    category: z.string(),
+    category: z.string().optional(),
     readingTime: z.number().int().positive().optional(),
     status: z.enum(['published', 'draft', 'error']).default('published'),
-  }),
+    tags: z.array(z.string()).optional(),
+    image: z.string().optional(),
+  }).transform(data => ({
+    ...data,
+    tags: data.tags ?? (data.location ? ['expedition'] : ['article', ...(data.translationKey.includes('mochila') || data.slug.includes('backpack') || data.slug.includes('mochila') ? ['gear'] : ['journal'])]),
+  })),
 });
-
-export const collections = { expeditions, journal };
+export const collections = { blogs };
