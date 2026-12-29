@@ -1,18 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
+import { getBlogs } from '../../lib/content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../Navbar.astro';
 import Footer from '../Footer.astro';
-import { localeFromUrl, articleUrl } from '../../i18n/routes';
+import { localeFromUrl } from '../../i18n/routes';
 const locale = localeFromUrl(Astro.url);
 const es = locale === 'es';
 const base = import.meta.env.BASE_URL;
-const images: Record<string, string> = { acatenango: 'images/acatenango/acatenango-1.webp', pacaya: 'images/pacaya/pacaya-2.webp', ilamatepec: 'images/ilamatepec/crater.webp' };
-const blogs = [
-  ...(await getCollection('expeditions')).map(({data}) => ({...data, href: articleUrl('expeditions', locale, data.slug), tags: ['expedition'], image: images[data.slug]})),
-  ...(await getCollection('journal')).filter(({data}) => data.status === 'published').map(({data}) => ({...data, href: articleUrl('journal', locale, data.slug), tags: ['article'], image: undefined})),
-].filter(entry => entry.locale === locale).sort((a,b) => b.publishedAt.getTime() - a.publishedAt.getTime());
-const labels: Record<string,string> = es ? {expedition:'Expedición',article:'Artículo'} : {expedition:'Expedition',article:'Article'};
+const blogs = await getBlogs(locale);
+const labels: Record<string,string> = es ? {expedition:'Expedición',article:'Artículo', journal:'Bitácora', curiosity:'Curiosidad', gear:'Equipamiento'} : {expedition:'Expedition',article:'Article', journal:'Journal', curiosity:'Curiosity', gear:'Gear'};
 ---
 <BaseLayout title={es ? 'Blogs — Bitácora de Altura' : 'Blogs — Bitácora de Altura'} alternates={{es:base+'blogs/',en:base+'en/blogs/'}}>
   <main id="top">
@@ -30,7 +26,7 @@ const labels: Record<string,string> = es ? {expedition:'Expedición',article:'Ar
         <div class="blog-copy">
           <span class="eyebrow">{String(i+1).padStart(2,'0')}</span>
           <h3><a href={blog.href}>{blog.title}</a></h3>
-          <p>{blog.tags.map(tag => labels[tag]).join(' · ')} · <a href={blog.href}>{es ? 'LEER ARTÍCULO' : 'READ ARTICLE'} ↗</a></p>
+          <p>{blog.tags.map(tag => labels[tag] ?? tag).join(' · ')} · <a href={blog.href}>{es ? 'LEER ARTÍCULO' : 'READ ARTICLE'} ↗</a></p>
         </div>
       </article>)}
     </section>
