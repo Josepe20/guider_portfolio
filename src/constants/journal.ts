@@ -16,8 +16,6 @@ export function getJournalEntries(locale: Locale): readonly JournalEntrySummary[
       title: t('journal.packingTitle'),
       href: articleUrl('journal', locale, locale === 'es' ? 'que-llevo-en-mi-mochila' : 'what-i-carry-in-my-hiking-backpack'),
     },
-    { category: t('journal.dawnCategory'), title: t('journal.dawnTitle') },
-    { category: t('journal.firstCategory'), title: t('journal.firstTitle') },
   ];
 
 }
