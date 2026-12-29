@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import { localeFromUrl, articleUrl } from '../../i18n/routes';
+const locale = localeFromUrl(Astro.url);
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL;
+const images: Record<string, string> = { acatenango: 'images/acatenango/acatenango-1.webp', pacaya: 'images/pacaya/pacaya-2.webp', ilamatepec: 'images/ilamatepec/crater.webp' };
+const blogs = [
+  ...(await getCollection('expeditions')).map(({data}) => ({...data, href: articleUrl('expeditions', locale, data.slug), tags: ['expedition'], image: images[data.slug]})),
+  ...(await getCollection('journal')).filter(({data}) => data.status === 'published').map(({data}) => ({...data, href: articleUrl('journal', locale, data.slug), tags: ['article'], image: undefined})),
+].filter(entry => entry.locale === locale).sort((a,b) => b.publishedAt.getTime() - a.publishedAt.getTime());
+const labels: Record<string,string> = es ? {expedition:'Expedición',article:'Artículo'} : {expedition:'Expedition',article:'Article'};
+---
+<BaseLayout title={es ? 'Blogs — Bitácora de Altura' : 'Blogs — Bitácora de Altura'} alternates={{es:base+'blogs/',en:base+'en/blogs/'}}>
+  <main id="top">
+    <header class="blog-header">
+      <Navbar />
+      <div class="container">
+        <h1 class="display-title">{es ? 'La bitácora.' : 'The journal.'}</h1>
+        <p>{es ? 'Historias, aprendizajes y aventuras desde las alturas.' : 'Stories, lessons and adventures from the heights.'}</p>
+      </div>
+    </header>
+    <section class="container blog-list">
+      <h2 class="eyebrow">{es ? 'ÚLTIMAS HISTORIAS' : 'LATEST STORIES'}</h2>
+      {blogs.map((blog,i) => <article class="blog-row">
+        {blog.image && <img src={base+blog.image} alt="" loading="lazy" width="280" height="165" />}
+        <div class="blog-copy">
+          <span class="eyebrow">{String(i+1).padStart(2,'0')}</span>
+          <h3><a href={blog.href}>{blog.title}</a></h3>
+          <p>{blog.tags.map(tag => labels[tag]).join(' · ')} · <a href={blog.href}>{es ? 'LEER ARTÍCULO' : 'READ ARTICLE'} ↗</a></p>
+        </div>
+      </article>)}
+    </section>
+    <Footer />
+  </main>
+</BaseLayout>
+<style>
+.blog-header { background: #183c30; color: #fff; padding-bottom: 4rem; }
+.blog-header h1 { margin-top: 3rem; }
+.blog-header p { margin-top: 1rem; }
+.blog-list { padding-block: 4rem; }
+.blog-row { display: flex; gap: 2rem; padding-block: 1.25rem; border-bottom: 1px solid currentColor; align-items: center; }
+.blog-row img { width: 280px; max-width: 35%; height: 165px; object-fit: cover; }
+.blog-copy { flex: 1; }
+.blog-copy h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); margin-block: .5rem; }
+@media(max-width: 600px) { .blog-row { flex-direction: column; align-items: stretch; gap: 1rem; } .blog-row img { width: 100%; max-width: none; height: auto; aspect-ratio: 280/165; } }
+</style>
