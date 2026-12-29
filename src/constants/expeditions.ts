@@ -38,8 +38,6 @@ export function getExpeditions(locale: Locale): readonly ExpeditionSummary[] {
       href: articleUrl('expeditions', locale, 'ilamatepec'),
       image: 'images/ilamatepec/crater.webp',
     },
-    { name: 'TAJUMULCO', location: t('expedition.highMountain'), tone: 'tajumulco' },
-    { name: 'NEVADO DEL TOLIMA', location: t('expedition.soon'), tone: 'tolima' },
   ];
 
 }
