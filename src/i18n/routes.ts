@@ -4,6 +4,7 @@ import { defaultLocale, locales, type Locale } from './config';
 const pagePaths = {
   home: { es: '', en: '' },
   about: { es: 'acerca-de-mi', en: 'about' },
+  blogs: { es: 'blogs', en: 'blogs' },
   gallery: { es: 'galeria', en: 'gallery' },
   notFound: { es: '404', en: '404' },
 } as const;
