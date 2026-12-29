@@ -7,7 +7,7 @@ import { pageUrl, type AlternateLinks } from '../i18n/routes';
 import { useTranslations } from '../i18n/ui';
 import '../styles/expedition.css';
 
-interface Props { entry: CollectionEntry<'expeditions'>; alternates: AlternateLinks; }
+interface Props { entry: CollectionEntry<'blogs'>; alternates: AlternateLinks; }
 const { entry, alternates } = Astro.props;
 const { Content } = await render(entry);
 const t = useTranslations(entry.data.locale);
@@ -20,7 +20,7 @@ const t = useTranslations(entry.data.locale);
         <h1>{entry.data.title}</h1>
         <Content />
       </article>
-      <a class="expedition-back" href={`${pageUrl('home', entry.data.locale)}#expediciones`}>{t('article.back')}</a>
+      <a class="expedition-back" href={`${pageUrl('blogs', entry.data.locale)}`}>{entry.data.locale === 'es' ? 'Volver a blogs' : 'Back to blogs'}</a>
     </main>
     <Footer />
   </div>

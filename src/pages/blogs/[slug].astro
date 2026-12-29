@@ -1,0 +1,11 @@
+---
+import ExpeditionLayout from '../../layouts/ExpeditionLayout.astro';
+import JournalPage from '../../components/pages/JournalPage.astro';
+import { localizedArticlePaths } from '../../lib/content';
+import type { CollectionEntry } from 'astro:content';
+import type { AlternateLinks } from '../../i18n/routes';
+export async function getStaticPaths() { return localizedArticlePaths('blogs', 'es'); }
+interface Props { entry: CollectionEntry<'blogs'>; alternates: AlternateLinks; }
+const { entry } = Astro.props;
+---
+{entry.data.tags.includes('expedition') ? <ExpeditionLayout {...Astro.props} /> : <JournalPage {...Astro.props} />}

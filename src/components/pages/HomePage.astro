@@ -4,16 +4,17 @@ import Navbar from "../Navbar.astro";
 import ExpeditionCard from "../ExpeditionCard.astro";
 import JournalCard from "../JournalCard.astro";
 import Footer from "../Footer.astro";
-import { getExpeditions } from "../../constants/expeditions";
-import { getJournalEntries } from "../../constants/journal";
+import type { ExpeditionTone } from "../../constants/expeditions";
+import { getBlogs } from "../../lib/content";
 import fuegoPortada1 from "../../assets/fuego-portada-1.webp";
 import fuegoPortada2 from "../../assets/fuego-portada-2.webp";
 import { localeFromUrl } from '../../i18n/routes';
 import { useTranslations } from '../../i18n/ui';
 const locale = localeFromUrl(Astro.url);
 const t = useTranslations(locale);
-const expeditions = getExpeditions(locale);
-const entries = getJournalEntries(locale);
+const blogs = await getBlogs(locale);
+const expeditions = blogs.filter(blog => blog.tags.includes('expedition')).map(blog => ({ name: blog.title, location: blog.location ?? '', tone: blog.slug as ExpeditionTone, href: blog.href, image: blog.image }));
+const entries = blogs.filter(blog => !blog.tags.includes('expedition')).map(blog => ({ title: blog.title, category: blog.category ?? blog.tags.join(' · '), href: blog.href }));
 ---
 
 <BaseLayout>

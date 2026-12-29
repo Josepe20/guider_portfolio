@@ -8,7 +8,7 @@ import type { AlternateLinks } from '../../i18n/routes';
 import { pageUrl } from '../../i18n/routes';
 import { useTranslations } from '../../i18n/ui';
 
-interface Props { entry: CollectionEntry<'journal'>; alternates: AlternateLinks; }
+interface Props { entry: CollectionEntry<'blogs'>; alternates: AlternateLinks; }
 const { entry, alternates } = Astro.props;
 const { Content } = await render(entry);
 const isDraft = entry.data.status === 'draft';
@@ -29,7 +29,7 @@ const t = useTranslations(entry.data.locale);
           <p class="article-content__date">{entry.data.publishedAt.toLocaleDateString(entry.data.locale === 'es' ? 'es-GT' : 'en-US', { timeZone: 'UTC' })}</p>
         </header>
         <div class="journal-body" data-journal-body><Content /></div>
-        <a class="journal-back" href={`${pageUrl('home', entry.data.locale)}#bitacora`}>{t('journal.back')}</a>
+        <a class="journal-back" href={`${pageUrl('blogs', entry.data.locale)}`}>{entry.data.locale === 'es' ? 'Volver a blogs' : 'Back to blogs'}</a>
       </article>
     )}
     <Footer />
