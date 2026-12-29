@@ -13,8 +13,7 @@ const locale = localeFromUrl(Astro.url);
 const t = useTranslations(locale);
 const home = pageUrl('home', locale);
 const links = [
-  { href: `${home}#expediciones`, label: t('nav.expeditions') },
-  { href: `${home}#bitacora`, label: t('nav.journal') },
+  { href: pageUrl('blogs', locale), label: 'BLOGS' },
   { href: pageUrl('gallery', locale), label: t('nav.gallery') },
   { href: pageUrl('about', locale), label: t('nav.about'), current: page === 'about' },
 ];
