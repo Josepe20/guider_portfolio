@@ -22,8 +22,8 @@ export function pageUrl(page: PageName, locale: Locale): string {
   return getRelativeLocaleUrl(locale, pagePaths[page][locale]);
 }
 
-export function articleUrl(kind: 'expeditions' | 'journal', locale: Locale, slug: string): string {
-  const section = kind === 'expeditions'
+export function articleUrl(kind: 'expeditions' | 'journal' | 'blogs', locale: Locale, slug: string): string {
+  const section = kind === 'blogs' ? 'blogs' : kind === 'expeditions'
     ? (locale === 'es' ? 'expediciones' : 'expeditions')
     : (locale === 'es' ? 'bitacora' : 'journal');
   return getRelativeLocaleUrl(locale, `${section}/${slug}`);
