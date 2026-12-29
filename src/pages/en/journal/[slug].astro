@@ -7,6 +7,6 @@ import type { AlternateLinks } from '../../../i18n/routes';
 export async function getStaticPaths() {
   return localizedArticlePaths('journal', 'en');
 }
-interface Props { entry: CollectionEntry<'journal'>; alternates: AlternateLinks; }
+interface Props { entry: CollectionEntry<'blogs'>; alternates: AlternateLinks; }
 ---
 <JournalPage {...Astro.props} />
